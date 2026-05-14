@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS logs (
+    id SERIAL PRIMARY KEY,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    content TEXT NOT NULL
+);
+
+INSERT INTO logs (content) VALUES ('DB start')
+

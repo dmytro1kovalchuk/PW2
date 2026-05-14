@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viewer-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: viewer
+  template:
+    metadata:
+      labels:
+        app: viewer
+    spec:
+      containers:
+      - name: viewer
+        image: my-viewer-app:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: db-config
+        env:
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: postgres-password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: viewer-service
+spec:
+  selector:
+    app: viewer
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8000
+  type: NodePort
